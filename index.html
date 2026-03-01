@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>당신은 어떤 철학자를 닮았나요?</title>
+
+  <!-- Modern, readable Korean font: Pretendard -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+
+  <style>
+    :root{
+      /* Modern palette */
+      --bg0:#F6F7FB;
+      --bg1:#FFFFFF;
+      --ink:#111827;     /* slate-900 */
+      --muted:#6B7280;   /* slate-500 */
+      --muted2:#94A3B8;  /* slate-400 */
+      --border:rgba(17,24,39,.10);
+      --shadow: 0 14px 40px rgba(17,24,39,.08);
+      --shadow2: 0 10px 22px rgba(17,24,39,.06);
+      --radius:18px;
+
+      /* Group base hues (keep, but will render pastel) */
+      --g1: 275; /* 탐구형 - lavender */
+      --g2: 135; /* 윤리/질서형 - mint */
+      --g3:  25; /* 자유/실존형 - apricot */
+      --g4: 205; /* 사회/권력형 - sky */
+      --g5: 335; /* 삶의 태도형 - rose */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1100px 520px at 10% 0%, rgba(99,102,241,.08), transparent 55%),
+        radial-gradient(900px 520px at 95% 10%, rgba(16,185,129,.08), transparent 60%),
+        radial-gradient(900px 520px at 55% 100%, rgba(236,72,153,.06), transparent 60%),
+        var(--bg0);
+      letter-spacing: -0.01em;
+    }
+
+    .wrap{max-width:1020px;margin:0 auto;padding:28px 16px 70px;}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.86));
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    h1{margin:0; font-size:2.05rem; font-weight:900; line-height:1.15}
+    h2{margin:0; font-size:1.45rem; font-weight:900}
+    .lead{margin:8px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.6}
+
+    .divider{height:1px;background:rgba(17,24,39,.08); margin:16px 0;}
+
+    .page{display:none;}
+    .page.active{display:block;}
+
+    .grid1{display:grid;grid-template-columns:1fr;gap:12px;}
+    .grid2{display:grid;grid-template-columns:1fr;gap:12px;}
+    @media (min-width:920px){ .grid2{grid-template-columns:1fr 1fr;} }
+
+    .box{
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(17,24,39,.10);
+      border-radius: 18px;
+      box-shadow: var(--shadow2);
+      padding: 16px;
+    }
+    .kicker{
+      font-weight:900;
+      color:rgba(17,24,39,.92);
+      margin:0 0 8px;
+      font-size:1.05rem;
+    }
+    .muted{color:var(--muted)}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 12px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.03);
+      color: rgba(17,24,39,.74);
+      font-weight:800;
+      font-size:.95rem;
+    }
+
+    .btn{
+      border:1px solid rgba(17,24,39,.12);
+      background: rgba(17,24,39,.92);
+      color:#fff;
+      padding:10px 14px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:1rem;
+      transition: transform 120ms ease, filter 120ms ease, background 120ms ease;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); filter:brightness(1.03)}
+    .btn:active{transform:translateY(0px)}
+    .btn.secondary{
+      background: rgba(255,255,255,.92);
+      color: rgba(17,24,39,.90);
+      border:1px solid rgba(17,24,39,.12);
+    }
+    .btn.secondary:hover{filter:brightness(1.01)}
+    .btn.danger{
+      background: rgba(239,68,68,.10);
+      color: rgba(239,68,68,.95);
+      border: 1px solid rgba(239,68,68,.22);
+    }
+    .btn.danger:hover{filter:brightness(1.03)}
+
+    /* Intro group chips */
+    .groupHeader{display:flex;align-items:center;justify-content:space-between;margin-top:12px;}
+    .groupBadge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 12px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.88);
+      font-weight:900;
+      color: rgba(17,24,39,.88);
+    }
+    .dot{width:10px;height:10px;border-radius:999px;border:1px solid rgba(17,24,39,.10); background: rgba(99,102,241,.20);}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+    .chip{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      color: rgba(17,24,39,.92);
+      font-size:.98rem;
+      font-weight:800;
+      box-shadow: 0 8px 16px rgba(17,24,39,.05);
+    }
+
+    /* Details (collapse) */
+    details{
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.86);
+      border-radius: 18px;
+      box-shadow: var(--shadow2);
+      padding: 12px 14px;
+    }
+    details + details{margin-top:12px;}
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      list-style:none;
+      color: rgba(17,24,39,.90);
+    }
+    summary::-webkit-details-marker{display:none;}
+    summary:before{content:"▸";display:inline-block;margin-right:8px;color:rgba(17,24,39,.55)}
+    details[open] summary:before{content:"▾"}
+    .detailsBody{margin-top:12px;}
+
+    /* Question */
+    .progress{
+      height:10px;border-radius:999px;
+      background: rgba(17,24,39,.06);
+      overflow:hidden;
+      border:1px solid rgba(17,24,39,.08);
+      margin:12px 0 0;
+    }
+    .progress > div{height:100%;width:0%;background: rgba(17,24,39,.92)}
+    .qbox{
+      margin-top:14px;
+      padding:16px;
+      border:1px solid rgba(17,24,39,.10);
+      border-radius:18px;
+      background: rgba(255,255,255,.88);
+      box-shadow: var(--shadow2);
+    }
+    .qtitle{font-size:1.18rem;margin:0 0 10px;font-weight:900}
+    .choices{display:grid;gap:10px;margin-top:10px;}
+    .choice{
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.94);
+      cursor:pointer;
+      transition:transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+      font-size:1.02rem;
+      font-weight:800;
+    }
+    .choice:hover{
+      transform:translateY(-1px);
+      border-color: rgba(17,24,39,.18);
+      box-shadow: 0 10px 20px rgba(17,24,39,.06);
+    }
+
+    /* Result - faces */
+    .faces{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+    .faceCard{
+      display:flex;gap:10px;align-items:center;
+      padding:10px 12px;
+      border-radius:18px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.90);
+      box-shadow: var(--shadow2);
+      min-width:240px;
+      flex:1 1 260px;
+    }
+    .avatar{
+      width:54px;height:54px;border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.03);
+      display:grid;place-items:center;
+      overflow:hidden;flex:0 0 54px;
+    }
+    .avatar svg{width:54px;height:54px;display:block;}
+    .faceMeta .name{font-weight:900;font-size:1.05rem;}
+    .faceMeta .sub{color:var(--muted);font-size:.98rem;margin-top:2px;}
+    .colorPill{
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      font-weight:900;
+      margin-left:6px;
+      color: rgba(17,24,39,.88);
+      background: rgba(255,255,255,.70);
+    }
+    .topSentence{font-weight:900;font-size:1.15rem;margin-top:6px;color:rgba(17,24,39,.92);}
+
+    /* Pie + legend (NO SCROLL) */
+    .pieWrap{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:12px;}
+    canvas{
+      border-radius:18px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.90);
+      box-shadow: var(--shadow2);
+    }
+    .legend{
+      flex:1 1 320px;
+      min-width:320px;
+      color: var(--muted);
+      font-size:1rem;
+      padding-right:0;
+      max-height:none;
+      overflow:visible;
+    }
+    .legendRow{
+      display:flex;align-items:center;gap:10px;
+      padding:8px 0;
+      border-bottom:1px solid rgba(17,24,39,.07);
+    }
+    .legendRow:last-child{border-bottom:none;}
+    .swatch{width:12px;height:12px;border-radius:4px;border:1px solid rgba(17,24,39,.10);}
+
+    /* Lists */
+    .scorelist{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:1.02rem;}
+    .scorelist li{margin:6px 0;}
+
+    /* Tables */
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow2);
+    }
+    th,td{padding:10px 10px;border-bottom:1px solid rgba(17,24,39,.07);vertical-align:top;}
+    th{background: rgba(17,24,39,.03); text-align:left; font-weight:900;}
+    tr:last-child td{border-bottom:none;}
+
+    /* Tabs */
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+    .tabBtn{
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.92);
+      color: rgba(17,24,39,.90);
+      cursor:pointer;
+      font-weight:900;
+      font-size:1rem;
+    }
+    .tabBtn.active{background: rgba(17,24,39,.92); color:#fff; border-color: rgba(17,24,39,.92);}
+    .tabPanel{display:none;margin-top:12px;}
+    .tabPanel.active{display:block;}
+    .book{
+      padding:12px 12px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.92);
+      border-radius:18px;
+      box-shadow: var(--shadow2);
+      margin-top:10px;
+    }
+
+    .groupKey{
+      margin-top:12px;
+      padding:10px 12px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.92);
+      border-radius:16px;
+      box-shadow: var(--shadow2);
+    }
+    .groupKeyTitle{
+      font-weight:900;
+      color: rgba(17,24,39,.92);
+      margin-bottom:8px;
+      font-size:1rem;
+    }
+    .groupKeyRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 12px;
+      align-items:center;
+    }
+    .groupKeyItem{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.03);
+      font-weight:800;
+      color: rgba(17,24,39,.88);
+      font-size:.95rem;
+    }
+    .groupSwatch{
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      border:1px solid rgba(17,24,39,.10);
+      display:inline-block;
+    }
+/* ✅ 그룹 비율 바(기존 groupKey 대체) */
+.groupBarBox{
+  margin-top:12px;
+  padding:12px 12px;
+  border:1px solid rgba(17,24,39,.10);
+  background: rgba(255,255,255,.92);
+  border-radius:16px;
+  box-shadow: var(--shadow2);
+}
+.groupBarTitle{
+  font-weight:900;
+  color: rgba(17,24,39,.92);
+  margin-bottom:10px;
+  font-size:1rem;
+}
+
+.groupBarTrack{
+  width:100%;
+  height:14px;
+  border-radius:999px;
+  overflow:hidden;
+  background: rgba(17,24,39,.06);
+  border:1px solid rgba(17,24,39,.10);
+  display:flex;
+}
+
+.groupBarSeg{
+  height:100%;
+  width:0%;
+  transition: width 300ms ease;
+  position:relative; /* tooltip 기준 */
+}
+
+/* 아주 작은 비율도 보이게 최소폭(원하면 지워도 됨) */
+.groupBarSeg.minShow{ min-width:6px; }
+
+/* ✅ hover tooltip */
+.groupBarSeg::after{
+  content: attr(data-tip); /* JS에서 "유형 00%" 넣어줄 거 */
+  position:absolute;
+  left:50%;
+  top:-34px;
+  transform: translateX(-50%);
+  background: rgba(17,24,39,.92);
+  color:#fff;
+  font-weight:900;
+  font-size:.88rem;
+  padding:6px 8px;
+  border-radius:10px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.groupBarSeg::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-10px;
+  transform: translateX(-50%);
+  border:6px solid transparent;
+  border-top-color: rgba(17,24,39,.92);
+  opacity:0;
+  transition: opacity 120ms ease;
+}
+.groupBarSeg:hover::after{
+  opacity:1;
+  transform: translateX(-50%) translateY(-2px);
+}
+.groupBarSeg:hover::before{ opacity:1; }
+
+.groupBarLegend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  margin-top:10px;
+  align-items:center;
+}
+.groupLegendItem{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid rgba(17,24,39,.10);
+  background: rgba(17,24,39,.03);
+  font-weight:800;
+  color: rgba(17,24,39,.88);
+  font-size:.95rem;
+}
+.groupLegendDot{
+  width:12px;height:12px;
+  border-radius:4px;
+  border:1px solid rgba(17,24,39,.10);
+  display:inline-block;
+}
+/* ✅ Modal */
+.modal{ position:fixed; inset:0; display:none; z-index:9999; }
+.modal.show{ display:block; }
+.modalBackdrop{
+  position:absolute; inset:0;
+  background: rgba(17,24,39,.45);
+  backdrop-filter: blur(4px);
+}
+.modalCard{
+  position:relative;
+  width:min(860px, calc(100% - 24px));
+  margin: 24px auto;
+  background: rgba(255,255,255,.96);
+  border:1px solid rgba(17,24,39,.12);
+  border-radius:18px;
+  box-shadow: 0 22px 60px rgba(17,24,39,.18);
+  padding: 14px;
+}
+.modalHeader{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding: 6px 6px 12px;
+}
+.modalTitle{ font-weight:900; font-size:1.1rem; }
+.modalSub{ color: var(--muted); font-weight:800; font-size:.95rem; margin-top:4px; }
+
+.modalActions{ display:flex; justify-content:flex-end; gap:10px; margin-top:12px; }
+
+.modalPreview{
+  display:flex;
+  justify-content:center;   /* 가운데 정렬 */
+}
+
+.modalPreview img{
+  width:100%;
+  max-width:420px;          /* ← 원하는 최대 크기 */
+  height:auto;
+  border-radius:16px;
+  border:1px solid rgba(17,24,39,.10);
+  background:#fff;
+}
+
+
+/* ✅ Share card (캡쳐 대상) */
+.shareCard{
+  border:1px solid rgba(17,24,39,.10);
+  border-radius:16px;
+  padding:14px;
+  background: #fff;
+}
+.shareTop{
+  display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  border-bottom:1px solid rgba(17,24,39,.08);
+  padding-bottom:10px; margin-bottom:12px;
+}
+.shareH1{ font-weight:900; font-size:1.2rem; }
+.shareTime{ color: var(--muted); font-weight:800; }
+
+.shareSection{ margin-top:10px; }
+.shareLabel{ font-weight:900; color: rgba(17,24,39,.85); margin-bottom:6px; }
+.shareValue{ color: rgba(17,24,39,.92); font-weight:800; }
+
+.shareGrid{
+  display:grid; grid-template-columns:1fr; gap:12px;
+  margin-top:12px;
+}
+@media (min-width:720px){
+  .shareGrid{ grid-template-columns:1fr 1fr; }
+}
+.shareCol{
+  border:1px solid rgba(17,24,39,.08);
+  border-radius:14px;
+  padding:10px;
+  background: rgba(17,24,39,.02);
+}
+/* ✅ 캡쳐 카드 안의 책 목록(OL) 겹침 방지 */
+.shareList{
+  padding-left:0;
+  list-style-position: inside;
+}
+
+
+.shareList li{
+  margin:6px 0;
+  line-height:1.45;
+}
+.shareFooter{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid rgba(17,24,39,.08);
+  color: var(--muted);
+  font-weight:800;
+  font-size:.92rem;
+}
+/* ✅ 캡쳐용 카드는 화면 밖으로 숨김(중복 표시 방지) */
+.captureOnly{
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 420px;   /* 모바일 저장하기 좋은 세로 폭 */
+  z-index: -1;
+}
+
+/* ✅ 세로형 카드 강제 (항상 1컬럼) */
+.shareCard.vertical{
+  width: 420px;
+  max-width: 420px;
+}
+
+.shareCard.vertical .shareGrid{
+  grid-template-columns: 1fr !important; /* 무조건 1컬럼 */
+}
+
+.shareCard.vertical .shareH1{
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.shareCard.vertical .shareValue{
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+  </style>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+
+      <!-- INTRO -->
+      <section id="pageIntro" class="page active">
+        <div class="topbar">
+          <div>
+            <h1>당신은 어떤 철학자를 닮았나요?</h1>
+            <p class="lead">
+              철학이 더 중요해지는 세상, 우리는 어떤 철학자와 가깝고 어떤 철학자와 멀까요?
+              12개의 질문에 답해보고 내가 가장 가까운 <b>철학자 유형</b>은 어떤 유형인지,
+              내가 가장 닮은 <b>철학자</b>는 누구인지 확인해보아요🤓
+              결과를 토대로 당신의 생각을 더 견고히, 또는 더 넓은 시야를 가질 수 있게 도움을 줄 수 있는 철학책을 추천해드릴게요!
+            </p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid1">
+          <div class="box">
+            <div class="kicker"> 5개 철학자 유형</div>
+            <p class="muted" style="margin:0 0 10px;">20명의 철학자를 아래와 같이 분류했어요.</p>
+
+            <div class="groupHeader"><div class="groupBadge"><span class="dot" id="dotG1"></span> 탐구형 (질문·논리)</div></div>
+            <div class="chips" id="g1"></div>
+
+            <div class="groupHeader"><div class="groupBadge"><span class="dot" id="dotG2"></span> 윤리·질서형 (원칙·규범)</div></div>
+            <div class="chips" id="g2"></div>
+
+            <div class="groupHeader"><div class="groupBadge"><span class="dot" id="dotG3"></span> 자유·실존형 (선택·자기창조)</div></div>
+            <div class="chips" id="g3"></div>
+
+            <div class="groupHeader"><div class="groupBadge"><span class="dot" id="dotG4"></span> 사회·권력형 (제도·구조)</div></div>
+            <div class="chips" id="g4"></div>
+
+            <div class="groupHeader"><div class="groupBadge"><span class="dot" id="dotG5"></span> 삶의 태도형 (마음·고통·평온)</div></div>
+            <div class="chips" id="g5"></div>
+
+            <div class="row" style="margin-top:14px;">
+              <button class="btn" id="btnStart" type="button">테스트 시작</button>
+            </div>
+          </div>
+
+          <details>
+            <summary>계산방법 보기</summary>
+            <div class="detailsBody">
+              <p class="muted" style="margin:0;">
+                총 <b>12문항</b>이고, 각 문항의 선택지는 철학자 <b>3명에게 +1점</b>씩 줘요. 그래서 철학자 점수 총합은 항상 <b>36점</b>이에요.<br/>
+                추가로 “대표 철학자 유형”은, 철학자 점수를 유형으로 모아서 계산해요. 일부 철학자는 <b>교집합(겹치는 성향)</b>을 반영해서
+                유형 점수에 <b>보너스 가중치</b>가 들어가요(아래 표 참고).<br/><br/>
+                ※ 철학자 퍼센트는 <b>철학자 점수(36점)</b>로, 유형 퍼센트는 <b>유형 점수(가중치 포함)</b>로 계산해요.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>교집합 가중치 테이블 보기</summary>
+            <div class="detailsBody">
+              <p class="muted" style="margin:0 0 10px;">
+                아래 철학자들은 두 유형을 함께 닮는 경우가 많아서, <b>대표 유형 계산</b>에만 보너스가 들어가요.
+              </p>
+              <div id="weightTable"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- QUESTION -->
+      <section id="pageQuestion" class="page">
+        <div class="row" style="justify-content:space-between;">
+          <div class="pill" id="stepPill">1 / 12</div>
+          <div class="row">
+            <button class="btn secondary" id="btnBack" type="button">이전</button>
+            <button class="btn danger" id="btnRestart" type="button">처음부터</button>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+        <div class="qbox" id="qBox"></div>
+      </section>
+
+      <!-- RESULT -->
+      <section id="pageResult" class="page">
+        <div class="topbar">
+          <div>
+            <h2>결과</h2>
+            <p class="lead" style="margin-top:6px;">
+              당신은 <b>여러 철학자들을</b> 닮았어요. 어떤 철학자들을 얼마나 닮았을까요?
+            </p>
+          </div>
+<div class="row">
+  <button class="btn secondary" id="btnCopyLink" type="button">링크 복사</button>
+  <button class="btn secondary" id="btnSaveImage" type="button">결과 이미지 저장</button>
+  <button class="btn secondary" id="btnCopy" type="button">결과 텍스트 복사</button>
+  <button class="btn" id="btnRetake" type="button">다시 하기</button>
+</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid2">
+          <!-- LEFT -->
+          <div class="box">
+            <div class="kicker">당신이 가장 가까운 철학자 유형은?</div>
+            <div class="divider"></div>
+
+            <div class="kicker">조합의 특징</div>
+<!-- ✅ 그룹 비율 바 그래프 (기존 groupKey 대신) -->
+<div class="groupBarBox" id="groupBarBox">
+  <div class="groupBarTitle">유형별 비율</div>
+
+  <!-- 누적 바 -->
+  <div class="groupBarTrack" aria-label="유형별 비율 누적 바">
+    <div class="groupBarSeg" id="barG1"></div>
+    <div class="groupBarSeg" id="barG2"></div>
+    <div class="groupBarSeg" id="barG3"></div>
+    <div class="groupBarSeg" id="barG4"></div>
+    <div class="groupBarSeg" id="barG5"></div>
+  </div>
+
+  <!-- 라벨(선택) -->
+  <div class="groupBarLegend">
+    <span class="groupLegendItem"><span class="groupLegendDot" id="dotLG1"></span> 탐구형 <b id="pctLG1">0%</b></span>
+    <span class="groupLegendItem"><span class="groupLegendDot" id="dotLG2"></span> 윤리·질서형 <b id="pctLG2">0%</b></span>
+    <span class="groupLegendItem"><span class="groupLegendDot" id="dotLG3"></span> 자유·실존형 <b id="pctLG3">0%</b></span>
+    <span class="groupLegendItem"><span class="groupLegendDot" id="dotLG4"></span> 사회·권력형 <b id="pctLG4">0%</b></span>
+    <span class="groupLegendItem"><span class="groupLegendDot" id="dotLG5"></span> 삶의 태도형 <b id="pctLG5">0%</b></span>
+  </div>
+</div>
+            <div class="muted" id="groupRatios" style="margin-top:6px;"></div>
+            <div id="distType" style="margin-top:10px;"></div>
+            <p class="muted" id="distNote" style="margin-top:8px; margin-bottom:0;"></p>
+
+            <div id="groupHero" style="margin-top:12px;"></div>
+            <p class="muted" id="groupHeroNote" style="margin-top:8px; margin-bottom:0;"></p>
+
+            <div class="divider"></div>
+
+            <div class="kicker">가장 닮은 철학자는?</div>
+            <div class="topSentence" id="topSentence"></div>
+            <p class="muted" id="comboNote" style="margin-top:8px; margin-bottom:0;"></p>
+
+            <div class="faces" id="faces"></div>
+
+            <div class="divider"></div>
+
+            <div class="kicker">이 조합의 장점</div>
+            <ul class="scorelist" id="pros"></ul>
+
+            <div class="kicker" style="margin-top:10px;">이 조합의 단점/주의점</div>
+            <ul class="scorelist" id="cons"></ul>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="box">
+            <div class="kicker">당신의 철학자는?</div>
+            <p class="muted" style="margin:0;">철학자의 색은 유형의 색깔을 나타내요.</p>
+
+            <div class="pieWrap">
+              <canvas id="pieAll" width="320" height="320"></canvas>
+              <div class="legend" id="legendAll"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="box">
+          <div class="kicker">추천 책</div>
+
+          <div class="tabs">
+            <button class="tabBtn active" data-tab="t1" type="button">더 견고한 생각을 위한 책 TOP3</button>
+            <button class="tabBtn" data-tab="t2" type="button">더 넓은 생각을 위한 책 TOP3</button>
+          </div>
+
+          <div id="t1" class="tabPanel active">
+            <p class="muted" style="margin:0;">당신이 <b>가장 닮은 철학자</b>들의 “입문/대표 읽을거리”를 추천해요. 당신의 생각과 가치관을 더욱 견고히 할 수 있을거예요!</p>
+            <div id="bookRecs"></div>
+          </div>
+
+          <div id="t2" class="tabPanel">
+            <p class="muted" style="margin:0;">
+              당신과 <b>가장 먼 철학자</b>의 책이에요. 새로운 생각과 가치관을 배울 수 있을거예요!
+            </p>
+            <div id="bookOpposites"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+<!-- ✅ 결과 이미지 저장 모달 -->
+<div id="imgModal" class="modal" aria-hidden="true">
+  <div class="modalBackdrop" id="imgModalBackdrop"></div>
+
+  <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+    <div class="modalHeader">
+      <div>
+        <div id="imgModalTitle" class="modalTitle">결과 이미지</div>
+        <div class="modalSub" id="imgMetaTime"></div>
+      </div>
+      <div class="row" style="gap:10px;">
+        <button class="btn" id="btnDownloadImage" type="button">이미지 저장</button>
+        <button class="btn secondary" id="btnCloseModal" type="button">닫기</button>
+      </div>
+    </div>
+
+    <!-- 캡쳐 대상 영역 -->
+    <div id="shareCard" class="shareCard captureOnly">
+      <div class="shareTop">
+        <div class="shareH1">당신은 어떤 철학자를 닮았나요?</div>
+        <div class="shareTime" id="shareTimeText"></div>
+      </div>
+
+      <!-- ✅ 추가: 대표 유형 -->
+      <div class="shareSection">
+        <div class="shareLabel">대표 유형</div>
+        <div class="shareValue" id="shareRepGroup"></div>
+      </div>
+
+      <div class="shareSection">
+        <div class="shareLabel">유형별 비율</div>
+        <div class="shareValue" id="shareGroupRatios"></div>
+      </div>
+
+      <div class="shareSection">
+        <div class="shareLabel">TOP3 철학자</div>
+        <div class="shareValue" id="shareTop3"></div>
+      </div>
+
+      <div class="shareGrid">
+        <div class="shareCol">
+          <div class="shareLabel">더 견고한 생각을 위한 책 TOP3</div>
+          <ol class="shareList" id="shareBooksSolid"></ol>
+        </div>
+
+        <div class="shareCol">
+          <div class="shareLabel">더 넓은 생각을 위한 책 TOP3</div>
+          <ol class="shareList" id="shareBooksWide"></ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ 추가: 미리보기 img -->
+    <div class="modalPreview">
+      <img id="imgPreview" alt="결과 이미지 미리보기" />
+    </div>
+
+  </div>
+</div>
+
+  <script>
+    /********************************************************
+     * 0) 유형 정의 (5유형)
+     ********************************************************/
+    const GROUPS = {
+      g1: { name:"탐구형", desc:"질문하고 따지며, 생각을 정리해 ‘진짜’를 찾는 타입", hueVar:"--g1" },
+      g2: { name:"윤리·질서형", desc:"원칙·규범·책임을 중요하게 보고 ‘옳음’을 지키려는 타입", hueVar:"--g2" },
+      g3: { name:"자유·실존형", desc:"내 삶의 의미를 내가 만들고, 선택과 책임을 중시하는 타입", hueVar:"--g3" },
+      g4: { name:"사회·권력형", desc:"사람과 제도, 권력과 구조가 세상을 움직인다고 보는 타입", hueVar:"--g4" },
+      g5: { name:"삶의 태도형", desc:"고통과 불안을 다루며, 덜 흔들리는 삶의 태도를 찾는 타입", hueVar:"--g5" }
+    };
+
+    function getCssHue(varName){
+      const v = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      const n = parseInt(v, 10);
+      return Number.isFinite(n) ? n : 30;
+    }
+    const GROUP_HUE = {
+      g1: getCssHue(GROUPS.g1.hueVar),
+      g2: getCssHue(GROUPS.g2.hueVar),
+      g3: getCssHue(GROUPS.g3.hueVar),
+      g4: getCssHue(GROUPS.g4.hueVar),
+      g5: getCssHue(GROUPS.g5.hueVar),
+    };
+
+    /********************************************************
+     * 1) 철학자 20명 (5유형 × 4명)
+     ********************************************************/
+    const P = {
+      // g1 탐구형
+      socrates:{group:"g1",name:"소크라테스",tag:"“근거부터 물어보는 사람”",blurb:"질문으로 진짜 생각을 꺼내기",books:[
+        {title:"소크라테스의 변명(플라톤)",note:"대화/재판 이야기"},
+        {title:"크리톤(플라톤)",note:"원칙과 선택"}]},
+      plato:{group:"g1",name:"플라톤",tag:"“이상적인 답을 찾는 사람”",blurb:"이상·정의·본질",books:[
+        {title:"국가(발췌/입문)",note:"정의와 이상국가"},
+        {title:"향연",note:"읽기 좋은 대화편"}]},
+      descartes:{group:"g1",name:"데카르트",tag:"“의심으로 출발하는 사람”",blurb:"의심에서 출발해 확실성 찾기",books:[
+        {title:"방법서설",note:"근대철학 입문"},
+        {title:"성찰(발췌)",note:"조금 더 깊게"}]},
+      hume:{group:"g1",name:"흄",tag:"“경험을 가장 믿는 사람”",blurb:"경험·습관·인식의 한계",books:[
+        {title:"인간 지성에 관한 탐구(발췌)",note:"지식의 한계"},
+        {title:"인성론(발췌/입문)",note:"마음이 움직이는 방식"}]},
+
+      // g2 윤리·질서형
+      kant:{group:"g2",name:"칸트",tag:"“양심이 내비게이션인 사람”",blurb:"원칙·의무·보편 윤리",books:[
+        {title:"도덕형이상학 정초",note:"윤리 핵심만"},
+        {title:"계몽이란 무엇인가",note:"짧은 글로 감 잡기"}]},
+      confucius:{group:"g2",name:"공자",tag:"“관계의 품격을 지키는 사람”",blurb:"관계·예절·공동체의 조화",books:[
+        {title:"논어(쉬운 번역/해설)",note:"기본 문장으로 시작"},
+        {title:"공자 평전/해설서",note:"배경과 삶 이해"}]},
+      mill:{group:"g2",name:"존 스튜어트 밀",tag:"“자유와 행복의 균형러”",blurb:"최대 다수의 행복(공리주의)",books:[
+        {title:"공리주의",note:"대표 입문"},
+        {title:"자유론",note:"개인 자유의 이유"}]},
+      aristotle:{group:"g2",name:"아리스토텔레스",tag:"“습관으로 인생을 만드는 사람”",blurb:"습관·덕·균형(실천의 철학)",books:[
+        {title:"니코마코스 윤리학(입문/발췌)",note:"덕과 행복"},
+        {title:"정치학(발췌/입문)",note:"공동체의 목적"}]},
+
+      // g3 자유·실존형
+      kierkegaard:{group:"g3",name:"키르케고르",tag:"“불안 속에서도 결단하는 사람”",blurb:"불안·선택·결단",books:[
+        {title:"죽음에 이르는 병",note:"절망과 자기 이해"},
+        {title:"두려움과 떨림",note:"결단의 문제"}]},
+      nietzsche:{group:"g3",name:"니체",tag:"“자기 삶을 직접 디자인하는 사람”",blurb:"자기 창조·기존 가치 넘어가기",books:[
+        {title:"차라투스트라는 이렇게 말했다(입문/발췌)",note:"핵심 이미지와 문장"},
+        {title:"도덕의 계보",note:"가치가 어떻게 만들어졌는지"}]},
+      sartre:{group:"g3",name:"사르트르",tag:"“자유는 책임이라는 사람”",blurb:"자유·선택·책임(실존주의)",books:[
+        {title:"실존주의는 휴머니즘이다",note:"짧고 명확한 입문"},
+        {title:"구토(소설)",note:"실존 감각을 이야기로"}]},
+      camus:{group:"g3",name:"카뮈",tag:"“그래도 살아간다고 말하는 사람”",blurb:"부조리 속에서도 살아가기",books:[
+        {title:"시지프 신화",note:"‘의미 없음’과 태도"},
+        {title:"이방인",note:"부조리 감각을 이야기로"}]},
+
+      // g4 사회·권력형
+      rousseau:{group:"g4",name:"루소",tag:"“세상은 더 공평해질 수 있어”",blurb:"자유·평등·사회계약",books:[
+        {title:"사회계약론",note:"정치철학 입문"},
+        {title:"에밀(발췌/입문)",note:"교육과 인간"}]},
+      machiavelli:{group:"g4",name:"마키아벨리",tag:"“현실을 직시하는 사람”",blurb:"현실 정치의 기술",books:[
+        {title:"군주론",note:"권력의 작동 방식"},
+        {title:"로마사 논고(발췌/입문)",note:"공화정 관점"}]},
+      arendt:{group:"g4",name:"한나 아렌트",tag:"“생각하지 않으면 위험해”",blurb:"전체주의·악·공적 삶",books:[
+        {title:"예루살렘의 아이히만",note:"‘악의 평범성’"},
+        {title:"인간의 조건(입문/해설 병행 추천)",note:"노동/작업/행동"}]},
+      foucault:{group:"g4",name:"푸코",tag:"“보이지 않는 권력을 감지하는 사람”",blurb:"권력-지식·규율·담론",books:[
+        {title:"감시와 처벌",note:"규율 사회의 그림"},
+        {title:"성의 역사 1권(발췌)",note:"권력과 욕망"}]},
+
+      // g5 삶의 태도형
+      epictetus:{group:"g5",name:"에픽테토스",tag:"“통제 가능한 것에만 집중”",blurb:"통제 가능한 것에 집중",books:[
+        {title:"엥케이리디온(인생 안내서)",note:"짧고 실천적인 문장"},
+        {title:"담화(강의록)",note:"조금 더 깊게"}]},
+      aurelius:{group:"g5",name:"마르쿠스 아우렐리우스",tag:"“흔들려도 중심은 지킨다”",blurb:"흔들리지 않는 마음(스토아)",books:[
+        {title:"명상록",note:"불안할 때 마음 다잡기"},
+        {title:"스토아 철학 입문(해설서)",note:"배경지식 보강"}]},
+      zhuangzi:{group:"g5",name:"장자",tag:"“굳이 그렇게까지 안 해도 돼”",blurb:"자연스러움·고정관념 내려놓기",books:[
+        {title:"장자(쉬운 번역/해설)",note:"비유로 배우기"},
+        {title:"장자 내편(선택 읽기)",note:"핵심부터"}]},
+      schopenhauer:{group:"g5",name:"쇼펜하우어",tag:"“인생이 쉽지 않다는 걸 아는 사람”",blurb:"고통을 정면으로 보는 철학",books:[
+        {title:"삶의 지혜(아포리즘/수상록)",note:"짧게 읽기 좋음"},
+        {title:"의지와 표상으로서의 세계(발췌/입문판)",note:"핵심 아이디어 접하기"}]},
+    };
+    const PHIL_KEYS = Object.keys(P);
+
+    /********************************************************
+     * 2) 교집합 가중치 (대표 유형 점수에만 보너스)
+     ********************************************************/
+    const INTERSECTION_WEIGHTS = {
+      // 탐구↔윤리
+      plato:[{group:"g2",w:0.5}],
+      kant:[{group:"g1",w:0.5}],
+      // 윤리↔사회
+      mill:[{group:"g4",w:0.5}],
+      rousseau:[{group:"g2",w:0.5}],
+      // 사회↔탐구
+      foucault:[{group:"g1",w:0.5}],
+      arendt:[{group:"g1",w:0.5}],
+      // 실존↔태도
+      camus:[{group:"g5",w:0.5}],
+      kierkegaard:[{group:"g5",w:0.5}],
+      nietzsche:[{group:"g5",w:0.5}],
+      // 윤리↔태도(실천/덕)
+      aristotle:[{group:"g5",w:0.5}],
+    };
+
+    /********************************************************
+     * 3) 12문항 (✅ 모든 보기 adds = 3명 고정)
+     ********************************************************/
+    const QUESTIONS = [
+      { text:"나는 보통 어떤 얘기에 제일 끌릴까?", options:[
+        { text:"‘진짜가 뭐야?’ 같은 질문(왜? 어떻게?)", adds:["socrates","descartes","plato"] },
+        { text:"‘옳은 건 뭐야?’ (규칙/책임/도덕)", adds:["kant","confucius","mill"] },
+        { text:"‘나는 누구지?’ (선택/자유/정체성)", adds:["sartre","kierkegaard","nietzsche"] },
+        { text:"‘사회는 왜 이렇게 돌아가?’ (제도/권력)", adds:["foucault","arendt","rousseau"] },
+        { text:"‘마음을 편하게 하려면?’ (불안/고통/평온)", adds:["aurelius","epictetus","zhuangzi"] },
+      ]},
+      { text:"문제가 생기면, 나는 먼저…", options:[
+        { text:"원인을 따져서 구조적으로 정리한다.", adds:["hume","descartes","socrates"] },
+        { text:"원칙/규칙부터 확인한다.", adds:["kant","confucius","arendt"] },
+        { text:"내가 어떤 선택을 할지(책임 포함)부터 생각한다.", adds:["sartre","nietzsche","kierkegaard"] },
+        { text:"사람/제도/힘의 관계를 본다.", adds:["foucault","machiavelli","arendt"] },
+        { text:"마음을 가라앉히고 태도를 정리한다.", adds:["aurelius","zhuangzi","epictetus"] },
+      ]},
+      { text:"힘든 일이 생기면 나는 보통…", options:[
+        { text:"일단 참고 버틴다. (시간이 해결할 때도 있음)", adds:["camus","aurelius","schopenhauer"] },
+        { text:"이번 일을 계기로 더 강해지기로 한다.", adds:["nietzsche","kierkegaard","aristotle"] },
+        { text:"마음이 복잡해지지 않게 내려놓으려고 한다.", adds:["zhuangzi","epictetus","aurelius"] },
+        { text:"왜 이런 일이 생겼는지 원인을 따져본다.", adds:["socrates","descartes","hume"] }
+      ]},
+      { text:"‘좋은 삶’에 더 가깝다고 느끼는 건?", options:[
+        { text:"작은 즐거움 + 마음의 평온", adds:["epictetus","aurelius","zhuangzi"] },
+        { text:"내 삶의 의미를 내가 만들기", adds:["sartre","nietzsche","camus"] },
+        { text:"옳은 일을 하며 떳떳하게 살기", adds:["kant","confucius","mill"] },
+        { text:"현실 속에서 균형 잡고 잘 살아가기", adds:["aristotle","rousseau","arendt"] }
+      ]},
+      { text:"친구가 규칙을 어겨서 이득을 봤다. 나는…", options:[
+        { text:"그건 하면 안 돼. 규칙은 지켜야 해.", adds:["kant","confucius","arendt"] },
+        { text:"상황에 따라 다를 수도 있지 않을까?", adds:["hume","aristotle","mill"] },
+        { text:"애초에 그 규칙은 누가 만든 걸까?", adds:["foucault","nietzsche","rousseau"] },
+        { text:"세상은 원래 완벽하지 않아…", adds:["camus","schopenhauer","machiavelli"] }
+      ]},
+      { text:"사람과 갈등이 생기면 나는 보통…", options:[
+        { text:"대화하면서 ‘진짜 생각’을 물어본다.", adds:["socrates","plato","arendt"] },
+        { text:"예의와 역할을 지키는 게 중요하다고 본다.", adds:["confucius","aristotle","arendt"] },
+        { text:"너무 키우지 않고 그냥 지나가려고 한다.", adds:["zhuangzi","epictetus","camus"] },
+        { text:"내 선택을 밀고 나가기로 한다.", adds:["nietzsche","sartre","kierkegaard"] }
+      ]},
+      { text:"세상은 어떤 곳 같아?", options:[
+        { text:"가끔은 이유 없이 이상하고, 이해가 안 될 때가 많다.", adds:["camus","schopenhauer","kierkegaard"] },
+        { text:"차근차근 생각하면 설명할 수 있는 일도 많다.", adds:["descartes","hume","plato"] },
+        { text:"더 나은 기준(정의, 이상)을 찾을 수 있는 곳이다.", adds:["plato","rousseau","kant"] },
+        { text:"권력과 규칙이 세상을 굴리는 것 같다.", adds:["foucault","machiavelli","arendt"] }
+      ]},
+      { text:"행복은 어디에서 온다고 느껴?", options:[
+        { text:"내 마음이 흔들리지 않을 때", adds:["epictetus","aurelius","zhuangzi"] },
+        { text:"내가 세운 목표를 이뤘을 때", adds:["nietzsche","aristotle","machiavelli"] },
+        { text:"사람들과 함께 잘 지낼 때", adds:["confucius","rousseau","arendt"] },
+        { text:"‘내가 왜 사는지’ 방향을 잡을 때", adds:["kierkegaard","sartre","plato"] }
+      ]},
+      { text:"공부/일을 할 때 나는…", options:[
+        { text:"‘왜?’라는 질문부터 하고 싶다.", adds:["socrates","hume","descartes"] },
+        { text:"큰 그림(이상/목표)을 먼저 세우는 편이다.", adds:["plato","kant","rousseau"] },
+        { text:"현실적으로 잘 되는 방법을 찾는다.", adds:["aristotle","machiavelli","mill"] },
+        { text:"너무 빡빡하게 말고, 흐름을 타는 게 좋다.", adds:["zhuangzi","epictetus","camus"] }
+      ]},
+      { text:"사회/정치 문제를 보면 나는…", options:[
+        { text:"안전과 질서를 위해 강한 규칙이 필요하다고 느낀다.", adds:["arendt","machiavelli","foucault"] },
+        { text:"더 공평한 사회가 되어야 한다고 느낀다.", adds:["rousseau","mill","arendt"] },
+        { text:"결국 중요한 건 개인의 선택과 책임이라고 느낀다.", adds:["sartre","nietzsche","kierkegaard"] },
+        { text:"세상은 복잡해서 한쪽 말만 믿기 어렵다.", adds:["camus","hume","schopenhauer"] }
+      ]},
+      { text:"‘말(언어)’에 대해 더 가까운 생각은?", options:[
+        { text:"말이 생각을 만든다. 말이 바뀌면 생각도 바뀐다.", adds:["plato","socrates","hume"] },
+        { text:"말 속에는 힘(권력)이 숨어 있을 때가 많다.", adds:["foucault","arendt","machiavelli"] },
+        { text:"말로는 다 전달 못 해. 중요한 건 ‘느낌/존재’일 때도 있어.", adds:["camus","schopenhauer","zhuangzi"] },
+        { text:"말도 중요하지만, 결국 행동이 더 중요하다.", adds:["aristotle","confucius","kant"] }
+      ]},
+      { text:"인생에서 가장 중요한 태도는?", options:[
+        { text:"흔들려도 다시 중심을 잡는 마음", adds:["aurelius","epictetus","zhuangzi"] },
+        { text:"원칙을 지키며 떳떳하게 사는 것", adds:["kant","confucius","mill"] },
+        { text:"내 길을 스스로 만들고 책임지는 것", adds:["nietzsche","sartre","kierkegaard"] },
+        { text:"세상을 이해하려는 질문과 탐구", adds:["socrates","descartes","plato"] }
+      ]}
+    ];
+
+    /********************************************************
+     * 4) Pastel color system
+     ********************************************************/
+    function hsl(h, s, l){ return `hsl(${h}, ${s}%, ${l}%)`; }
+
+    const GROUP_BASE = {
+      g1: GROUP_HUE.g1,
+      g2: GROUP_HUE.g2,
+      g3: GROUP_HUE.g3,
+      g4: GROUP_HUE.g4,
+      g5: GROUP_HUE.g5
+    };
+
+    const GROUP_KEYS = {
+      g1:["socrates","plato","descartes","hume"],
+      g2:["kant","confucius","mill","aristotle"],
+      g3:["kierkegaard","nietzsche","sartre","camus"],
+      g4:["rousseau","machiavelli","arendt","foucault"],
+      g5:["epictetus","aurelius","zhuangzi","schopenhauer"],
+    };
+
+    const PASTEL_LIGHTS = [86, 82, 78, 74, 80, 76, 72];
+    const PHIL_COLOR = {};
+
+    function setDot(id, color){
+      const el = document.getElementById(id);
+      if (el) el.style.background = color;
+    }
+    function setSwatch(id, color){
+      const el = document.getElementById(id);
+      if (el) el.style.background = color;
+    }
+    function chipStyleFor(k){
+      const c = PHIL_COLOR[k] || "rgba(17,24,39,.06)";
+      return `background: ${c};`;
+    }
+
+    function buildColors(){
+      Object.entries(GROUP_KEYS).forEach(([gid, keys])=>{
+        const hue = GROUP_BASE[gid];
+        keys.forEach((k, idx)=>{
+          const L = PASTEL_LIGHTS[idx % PASTEL_LIGHTS.length];
+          PHIL_COLOR[k] = hsl(hue, 55, L);
+        });
+      });
+
+      setDot("dotG1", hsl(GROUP_BASE.g1, 50, 80));
+      setDot("dotG2", hsl(GROUP_BASE.g2, 50, 78));
+      setDot("dotG3", hsl(GROUP_BASE.g3, 55, 80));
+      setDot("dotG4", hsl(GROUP_BASE.g4, 55, 78));
+      setDot("dotG5", hsl(GROUP_BASE.g5, 55, 82));
+
+      setSwatch("swG1", hsl(GROUP_BASE.g1, 50, 80));
+      setSwatch("swG2", hsl(GROUP_BASE.g2, 50, 78));
+      setSwatch("swG3", hsl(GROUP_BASE.g3, 55, 80));
+      setSwatch("swG4", hsl(GROUP_BASE.g4, 55, 78));
+      setSwatch("swG5", hsl(GROUP_BASE.g5, 55, 82));
+    }
+
+    /********************************************************
+     * 5) state & scoring
+     ********************************************************/
+    const state = { idx:0, answers:[], scores:{}, groupScores:{} };
+
+    function resetState(){
+      state.idx = 0;
+      state.answers = [];
+      state.scores = {};
+      state.groupScores = { g1:0, g2:0, g3:0, g4:0, g5:0 };
+      PHIL_KEYS.forEach(k => state.scores[k] = 0);
+    }
+
+    function addPhilosopherPoint(k){
+      state.scores[k] += 1;
+      const pg = P[k].group;
+      state.groupScores[pg] += 1;
+      const extras = INTERSECTION_WEIGHTS[k] || [];
+      extras.forEach(e => state.groupScores[e.group] += e.w);
+    }
+    function removePhilosopherPoint(k){
+      state.scores[k] -= 1;
+      const pg = P[k].group;
+      state.groupScores[pg] -= 1;
+      const extras = INTERSECTION_WEIGHTS[k] || [];
+      extras.forEach(e => state.groupScores[e.group] -= e.w);
+    }
+    function addPoints(adds){ adds.forEach(addPhilosopherPoint); }
+    function removePoints(adds){ adds.forEach(removePhilosopherPoint); }
+
+    function totalPhilPoints(){ return Object.values(state.scores).reduce((a,b)=>a+b,0); } // 36
+    function pct(score, total){ return total===0 ? 0 : Math.round((score/total)*100); }
+
+    function sortedEntries(){
+      const t = totalPhilPoints();
+      return PHIL_KEYS
+        .map(k => ({ key:k, name:P[k].name, score:state.scores[k], pct:pct(state.scores[k], t), blurb:P[k].blurb, group:P[k].group }))
+        .sort((a,b)=> b.score - a.score || a.name.localeCompare(b.name,"ko"));
+    }
+    function groupRanking(){
+      const sum = Object.values(state.groupScores).reduce((a,b)=>a+b,0) || 1;
+      const arr = Object.keys(state.groupScores).map(g => ({
+        gid:g,
+        name:GROUPS[g].name,
+        desc:GROUPS[g].desc,
+        score: state.groupScores[g],
+        pct: Math.round((state.groupScores[g]/sum)*100)
+      }));
+      arr.sort((a,b)=> b.score - a.score || a.name.localeCompare(b.name,"ko"));
+      return { sum, arr };
+    }
+
+    /********************************************************
+     * 6) pages
+     ********************************************************/
+    const pageIntro = document.getElementById("pageIntro");
+    const pageQuestion = document.getElementById("pageQuestion");
+    const pageResult = document.getElementById("pageResult");
+
+    function showPage(which){
+      [pageIntro, pageQuestion, pageResult].forEach(p => p.classList.remove("active"));
+      which.classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    const qBox = document.getElementById("qBox");
+    const stepPill = document.getElementById("stepPill");
+    const progressBar = document.getElementById("progressBar");
+
+    function renderQuestion(){
+      const q = QUESTIONS[state.idx];
+      stepPill.textContent = `${state.idx + 1} / ${QUESTIONS.length}`;
+      progressBar.style.width = `${Math.round((state.idx / QUESTIONS.length) * 100)}%`;
+
+      qBox.innerHTML = `
+        <div class="qtitle">Q${state.idx + 1}. ${q.text}</div>
+        <div class="muted">아래 보기 중 하나를 선택하세요. 선택하면 다음 문항으로 넘어가요.</div>
+        <div class="choices" id="choices"></div>
+      `;
+      const choicesEl = qBox.querySelector("#choices");
+      q.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "choice";
+        div.innerHTML = `<div><b>${String.fromCharCode(65+i)}.</b> ${opt.text}</div>`;
+        div.addEventListener("click", () => onPickOption(i));
+        choicesEl.appendChild(div);
+      });
+    }
+
+    function onPickOption(optIndex){
+      const q = QUESTIONS[state.idx];
+      const opt = q.options[optIndex];
+      state.answers.push({ qIndex: state.idx, optIndex, adds: opt.adds });
+      addPoints(opt.adds);
+
+      if (state.idx < QUESTIONS.length - 1){
+        state.idx += 1;
+        renderQuestion();
+      } else {
+        renderResult();
+        showPage(pageResult);
+      }
+    }
+    function goBack(){
+      if (state.answers.length === 0) return;
+      const last = state.answers.pop();
+      removePoints(last.adds);
+      state.idx = last.qIndex;
+      renderQuestion();
+    }
+
+    /********************************************************
+     * 7) faces
+     ********************************************************/
+    function hashStr(s){
+      let h = 2166136261;
+      for (let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h>>>0);
+    }
+    function makeFaceSvg(name, bgColor){
+      const h = hashStr(name);
+      const skin = 22 + (h % 38);
+      const hair = (h >> 6) % 360;
+      const eye = 8 + ((h >> 14) % 4);
+      const mouth = 18 + ((h >> 18) % 10);
+      const blush = ((h >> 9) % 2) === 0;
+
+      return `
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0" y="0" width="64" height="64" rx="32" fill="${bgColor}" opacity="0.95"/>
+        <circle cx="32" cy="34" r="18" fill="hsl(32, ${skin}%, 74%)" stroke="rgba(17,24,39,.10)" />
+        <path d="M14 33c2-14 12-21 18-21s16 7 18 21c-2-8-9-11-18-11s-16 3-18 11z"
+              fill="hsl(${hair}, 35%, 26%)" opacity="0.95"/>
+        <circle cx="25" cy="34" r="${eye/3}" fill="rgba(17,24,39,.85)"/>
+        <circle cx="39" cy="34" r="${eye/3}" fill="rgba(17,24,39,.85)"/>
+        ${blush ? `<circle cx="20" cy="40" r="3.4" fill="rgba(239,68,68,.12)"/><circle cx="44" cy="40" r="3.4" fill="rgba(239,68,68,.12)"/>` : ``}
+        <path d="M24 ${mouth}c3 3 13 3 16 0" stroke="rgba(17,24,39,.70)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function renderFaces(top3){
+      const wrap = document.getElementById("faces");
+      wrap.innerHTML = "";
+      top3.forEach(e => {
+        const c = PHIL_COLOR[e.key] || "rgba(17,24,39,.06)";
+        const div = document.createElement("div");
+        div.className = "faceCard";
+        div.style.background = `linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.90))`;
+        div.innerHTML = `
+          <div class="avatar">${makeFaceSvg(e.name, c)}</div>
+          <div class="faceMeta">
+            <div class="name">
+              ${e.name}
+              <span class="colorPill" style="background:${c};">${e.pct}%</span>
+            </div>
+            <div class="sub">${e.blurb}</div>
+            <div class="muted" style="margin-top:6px; font-weight:900;">
+              ${P[e.key].tag}
+            </div>
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    /********************************************************
+     * 8) pros/cons (✅ distType 반영)
+     ********************************************************/
+    function renderProsCons(top3, repGroupId, distType){
+      const prosEl = document.getElementById("pros");
+      const consEl = document.getElementById("cons");
+      prosEl.innerHTML = "";
+      consEl.innerHTML = "";
+
+      const repName = GROUPS[repGroupId].name;
+      const topNames = top3.map(x=>x.name).join(" · ");
+      const topGroups = [...new Set(top3.map(x => P[x.key].group))];
+
+      const pros = [];
+      if (repGroupId === "g1"){
+        pros.push(`대표 유형(<b>${repName}</b>)의 강점: “왜?”를 던져 핵심을 찾는 힘이 있어요.`);
+      } else if (repGroupId === "g2"){
+        pros.push(`대표 유형(<b>${repName}</b>)의 강점: 기준이 분명해 신뢰를 얻기 쉬워요.`);
+      } else if (repGroupId === "g3"){
+        pros.push(`대표 유형(<b>${repName}</b>)의 강점: 내 삶의 의미를 스스로 만들려는 힘이 있어요.`);
+      } else if (repGroupId === "g4"){
+        pros.push(`대표 유형(<b>${repName}</b>)의 강점: 개인을 넘어 구조와 흐름을 읽는 시야가 있어요.`);
+      } else if (repGroupId === "g5"){
+        pros.push(`대표 유형(<b>${repName}</b>)의 강점: 흔들려도 다시 중심을 잡는 회복력이 좋아요.`);
+      }
+
+        // 2) 장점: TOP3 조합 강점 (조합별)
+  const gset = new Set(topGroups);
+  const has2 = (a,b)=> gset.has(a) && gset.has(b);
+  const has3 = (a,b,c)=> gset.has(a) && gset.has(b) && gset.has(c);
+
+  let comboPro = "";
+
+  // 3개 섞임(더 풍부하지만 문장도 더 '조합' 느낌)
+  if (topGroups.length >= 3){
+    if (gset.has("g1") && gset.has("g2") && gset.has("g3")){
+      comboPro = "생각(탐구) → 기준(윤리) → 선택(실존)까지 한 번에 연결돼요. 머리로 정리하고, 마음으로 결단하는 흐름이 강해요.";
+    } else if (gset.has("g1") && gset.has("g4") && gset.has("g5")){
+      comboPro = "큰 구조(사회)를 보면서도 내 마음(태도)을 챙길 줄 알아요. 현실을 읽고도 번아웃을 피하는 균형감이 있어요.";
+    } else if (gset.has("g2") && gset.has("g4") && gset.has("g5")){
+      comboPro = "원칙(윤리)과 시스템(사회)을 함께 보면서도 마음의 안정(태도)까지 챙겨요. ‘지속 가능한 책임감’이 강점이에요.";
+    } else {
+      comboPro = "관점이 3개 이상 섞여서 상황을 한쪽으로만 보지 않아요. 복잡한 문제일수록 강해요.";
+    }
+  } 
+  // 2개 조합(가장 직관적인 재미 포인트)
+  else {
+    if (has2("g1","g2")){
+      comboPro = "논리(탐구)로 따져보고, 기준(윤리)으로 결론을 내릴 수 있어요. 말과 행동의 정합성이 높은 타입이에요.";
+    } else if (has2("g1","g3")){
+      comboPro = "‘왜?’를 파고들면서도, 결국 ‘나는 어떻게 살지’를 스스로 결정해요. 생각이 삶으로 이어지는 추진력이 있어요.";
+    } else if (has2("g1","g4")){
+      comboPro = "개인 고민을 넘어서 ‘사회 구조’까지 연결해 생각해요. 이슈를 분석하고 설명하는 능력이 강해요.";
+    } else if (has2("g1","g5")){
+      comboPro = "상황을 분석(탐구)하고, 마음을 정리(태도)한 뒤 움직여요. 감정에 휩쓸리지 않고 차분하게 회복해요.";
+    } else if (has2("g2","g3")){
+      comboPro = "자유롭게 살고 싶지만, 동시에 ‘옳음’도 지키고 싶어 해요. 책임감 있는 독립성이 큰 장점이에요.";
+    } else if (has2("g2","g4")){
+      comboPro = "‘좋은 사회’에 대한 감각이 강해요. 규칙과 제도가 사람에게 미치는 영향을 고려해 결정을 내려요.";
+    } else if (has2("g2","g5")){
+      comboPro = "원칙을 지키면서도 감정과 마음을 다루는 능력이 있어요. 신뢰받는 ‘안정형 조언가’ 느낌이 나요.";
+    } else if (has2("g3","g4")){
+      comboPro = "나의 선택(실존)을 사회 맥락(권력/구조) 안에서 보려고 해요. 현실 감각 있는 ‘문제 해결형’이에요.";
+    } else if (has2("g3","g5")){
+      comboPro = "불안·고통 같은 감정을 피하지 않으면서도, 내 삶의 의미를 스스로 만들어요. ‘회복하는 용기’가 강점이에요.";
+    } else if (has2("g4","g5")){
+      comboPro = "세상의 무게(사회)를 보면서도 마음의 균형(태도)을 찾으려 해요. ‘현실을 알지만 무너지지 않는’ 타입이에요.";
+    } else {
+      comboPro = "서로 다른 관점이 섞여 한 가지 방식만 고집하지 않아요. 상황 적응력이 좋아요.";
+    }
+  }
+
+  pros.push(`TOP3 조합 강점: <b>${topNames}</b> — ${comboPro}`);
+
+
+      if (repGroupId === "g1"){
+        pros.push(`나의 장점을 더 살릴 수 있는 팁! 생각이 깊어질수록, 작은 실천을 해보세요. "이걸 직접 확인해볼까?"라는 질문 하나면 충분해요.`);
+      } else if (repGroupId === "g2"){
+        pros.push(`나의 장점을 더 살릴 수 있는 팁! 기준을 지키는 당신은 이미 충분히 단단해요. 오늘은 거기에 "내 마음은 어떤지" 스스로를 들여다보세요.`);
+      } else if (repGroupId === "g3"){
+        pros.push(`나의 장점을 더 살릴 수 있는 팁! 스스로 길을 만드는 당신, 그 길을 혼자만 걷지 말고 아끼고 사랑하는 사람과 공유하고 나누어보세요.`);
+      } else if (repGroupId === "g4"){
+        pros.push(`나의 장점을 더 살릴 수 있는 팁! 세상을 넓게 보는 당신, 오늘은 "내가 지금 할 수 있는 작은 변화 하나"에 집중해보세요.`);
+      } else if (repGroupId === "g5"){
+        pros.push(`나의 장점을 더 살릴 수 있는 팁! 흔들려도 다시 중심을 찾는 회복탄력성이 좋은 당신, 나를 위한 작은 행동을 실행해보세요.`);
+      }
+
+      const cons = [];
+
+      if (distType === "치중"){
+        cons.push(`분포 타입(<b>${distType}</b>) 주의: 한 방향이 강한 만큼 반대 성향의 장점을 놓치기 쉬워요. “더 넓은 생각을 위한 책” 추천을 참고해보세요.`);
+      } else if (distType === "골고루"){
+        cons.push(`분포 타입(<b>${distType}</b>) 주의: 유연함은 장점이지만, 결정할 때 “우선순위 혼란/결정 피로”가 올 수 있어요. 중요한 선택일수록 기준 1개를 먼저 정해보세요.`);
+      } else {
+        cons.push(`분포 타입(<b>${distType}</b>) 주의: 상황에 따라 기준이 바뀌어 흔들릴 수 있어요. “지금 내게 가장 중요한 가치 1개”를 적어보면 중심이 잡혀요.`);
+      }
+
+      const has = (g)=> topGroups.includes(g);
+      if (has("g2") && has("g3")){
+        cons.push(`TOP3 조합 주의: “원칙(윤리)”과 “자유(실존)”가 같이 강하면, 옳아야 한다는 마음과 하고 싶은 마음이 충돌할 수 있어요.`);
+      } else if (has("g1") && has("g3")){
+    cons.push(`TOP3 조합 주의: 생각(탐구)이 깊어질수록 선택(실존)이 늦어질 수 있어요. “충분히 생각했는지” 기준선을 정해두면 좋아요.`);
+      } else if (has("g2") && has("g5")){
+    cons.push(`TOP3 조합 주의: 남을 배려하고(윤리) 마음을 안정시키려다(태도) 내 욕구를 뒤로 미룰 수 있어요. “내가 원하는 것”은 무엇인지 고민해보세요.`);
+      } else if (has("g1") && has("g5")){
+        cons.push(`TOP3 조합 주의: “분석(탐구)”과 “내려놓기(태도)”가 함께 있으면 결정을 미루는 습관이 생길 수 있어요.`);
+      } else if (has("g4") && has("g5")){
+        cons.push(`TOP3 조합 주의: 사회 걱정과 개인 감정이 동시에 무거워질 수 있어요. 과부하를 조심하세요.`);
+      } else if (topGroups.length >= 3){
+        cons.push(`TOP3 조합 주의: 성향이 다양하면 장점도 크지만, 마음이 흔들릴 때 “내가 누구지?” 같은 혼란이 올 수 있어요.`);
+      } else {
+        cons.push(`TOP3 조합 주의: 강점이 뚜렷한 만큼, 같은 방식만 반복하면 편향이 생길 수 있어요.`);
+      }
+
+      cons.push(`균형 팁: 중요한 선택 앞에서 “내가 놓치고 있는 관점있나?”라고 스스로에게 물어보고 대답해보세요.`);
+
+      pros.slice(0,6).forEach(t=>{ const li=document.createElement("li"); li.innerHTML=t; prosEl.appendChild(li); });
+      cons.slice(0,6).forEach(t=>{ const li=document.createElement("li"); li.innerHTML=t; consEl.appendChild(li); });
+    }
+
+    /********************************************************
+     * 9) Pie + legend
+     ********************************************************/
+    function drawPie(canvasId, legendId, items){
+      const c = document.getElementById(canvasId);
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height;
+      const cx = w/2, cy = h/2;
+      const r = Math.min(w,h)/2 - 16;
+
+      ctx.clearRect(0,0,w,h);
+
+      const total = items.reduce((a,b)=>a+b.pct,0) || 1;
+      let start = -Math.PI/2;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI*2);
+      ctx.strokeStyle = "rgba(17,24,39,.10)";
+      ctx.lineWidth = 10;
+      ctx.stroke();
+
+      items.forEach(it => {
+        if (it.pct <= 0) return;
+        const slice = (it.pct/total) * Math.PI*2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + slice);
+        ctx.closePath();
+        ctx.fillStyle = it.color;
+        ctx.globalAlpha = 0.95;
+        ctx.fill();
+        start += slice;
+      });
+      ctx.globalAlpha = 1;
+
+      const legend = document.getElementById(legendId);
+      legend.innerHTML = "";
+      items
+        .filter(it => it.pct > 0)
+        .sort((a,b) => b.pct - a.pct || a.label.localeCompare(b.label,"ko"))
+        .forEach(it => {
+          const row = document.createElement("div");
+          row.className = "legendRow";
+          row.innerHTML = `
+            <div class="swatch" style="background:${it.color}"></div>
+            <div style="flex:1 1 auto; color:rgba(17,24,39,.92); font-weight:800;">${it.label}</div>
+            <div style="font-weight:900; color:rgba(17,24,39,.92);">${it.pct}%</div>
+          `;
+          legend.appendChild(row);
+        });
+    }
+
+    /********************************************************
+     * 10) distribution + opposite
+     ********************************************************/
+    function classifyDistribution(grArr){
+      const first = grArr[0];
+      const second = grArr[1] || {pct:0};
+      const diff = first.pct - second.pct;
+
+      if (first.pct >= 35 || diff >= 12) return {type:"치중", diff};
+      if (diff <= 8) return {type:"골고루", diff};
+      return {type:"혼합", diff};
+    }
+
+    function oppositeGroupId(repGroupId){
+      const arr = Object.keys(state.groupScores).map(g => ({g, s: state.groupScores[g]}));
+      arr.sort((a,b)=> a.s - b.s);
+      for (const x of arr){
+        if (x.g !== repGroupId) return x.g;
+      }
+      return arr[0].g;
+    }
+
+    /********************************************************
+     * 11) weight table render (✅ 1번만 정의)
+     ********************************************************/
+    function renderWeightTable(){
+      const rows = Object.entries(INTERSECTION_WEIGHTS).map(([k, extras])=>{
+        const base = GROUPS[P[k].group].name;
+        const extraStr = extras.map(e => `${GROUPS[e.group].name} +${e.w}`).join(", ");
+        return { philosopher: P[k].name, primary: base, bonus: extraStr };
+      }).sort((a,b)=>a.philosopher.localeCompare(b.philosopher,"ko"));
+
+      const wrap = document.getElementById("weightTable");
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">철학자</th>
+              <th style="width:32%;">기본(주) 유형</th>
+              <th>교집합 보너스(대표 유형 점수에만 반영)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r=>`
+              <tr>
+                <td><b>${r.philosopher}</b></td>
+                <td>${r.primary}</td>
+                <td>${r.bonus}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+// ✅ 그룹 비율 바 업데이트 + hover tooltip
+function setGroupBar(grArr){
+  // grArr: groupRanking().arr
+  const map = {};
+  grArr.forEach(x => map[x.gid] = x.pct);
+
+  const colors = {
+    g1: hsl(GROUP_BASE.g1, 50, 80),
+    g2: hsl(GROUP_BASE.g2, 50, 78),
+    g3: hsl(GROUP_BASE.g3, 55, 80),
+    g4: hsl(GROUP_BASE.g4, 55, 78),
+    g5: hsl(GROUP_BASE.g5, 55, 82),
+  };
+
+  ["g1","g2","g3","g4","g5"].forEach(g=>{
+    const pct = map[g] ?? 0;
+
+    // bar segment
+    const bar = document.getElementById("bar" + g.toUpperCase()); // barG1...
+    if (bar){
+      bar.style.width = pct + "%";
+      bar.style.background = colors[g];
+      bar.classList.toggle("minShow", pct > 0 && pct < 3);
+      // ✅ tooltip text
+      bar.dataset.tip = `${GROUPS[g].name} ${pct}%`;
+    }
+
+    // legend dot + pct
+    const dot = document.getElementById("dotL" + g.toUpperCase()); // dotLG1...
+    if (dot) dot.style.background = colors[g];
+
+    const pctEl = document.getElementById("pctL" + g.toUpperCase()); // pctLG1...
+    if (pctEl) pctEl.textContent = pct + "%";
+  });
+}
+/********************************************************
+ * ✅ Share link (answers -> URL) + restore from URL
+ ********************************************************/
+function buildShareUrl(){
+  // 12문항 optIndex를 , 로 연결
+  const a = state.answers.map(x => x.optIndex).join(",");
+  return `${location.origin}${location.pathname}?a=${encodeURIComponent(a)}`;
+}
+
+function tryRestoreFromUrl(){
+  const params = new URLSearchParams(location.search);
+  const a = params.get("a");
+  if (!a) return false;
+
+  const parts = a.split(",").map(x => parseInt(x, 10));
+  if (parts.length !== QUESTIONS.length) return false;
+  if (parts.some(n => !Number.isFinite(n) || n < 0)) return false;
+
+  // 문항별 보기 범위 체크
+  for (let i=0;i<parts.length;i++){
+    if (parts[i] >= QUESTIONS[i].options.length) return false;
+  }
+
+  // 복원 실행
+  resetState();
+  for (let i=0;i<parts.length;i++){
+    const optIndex = parts[i];
+    const opt = QUESTIONS[i].options[optIndex];
+    state.answers.push({ qIndex:i, optIndex, adds: opt.adds });
+    addPoints(opt.adds);
+  }
+  renderResult();
+  showPage(pageResult);
+  return true;
+}
+
+/********************************************************
+ * ✅ Result image: build share card -> html2canvas -> preview -> download
+ ********************************************************/
+function formatSeoulDateTime(d = new Date()){
+  try{
+    return new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit"
+    }).format(d);
+  }catch(e){
+    // fallback
+    return d.toLocaleString("ko-KR");
+  }
+}
+
+function openImageModal(payload){
+  const modal = document.getElementById("imgModal");
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+
+  // payload로 카드 내용 채우기
+  const nowText = formatSeoulDateTime(new Date());
+  document.getElementById("imgMetaTime").textContent = `생성 시각: ${nowText}`;
+  document.getElementById("shareTimeText").textContent = `테스트 시각: ${nowText}`;
+
+  document.getElementById("shareRepGroup").textContent = `${payload.repName} (${payload.repPct}%)`;
+document.getElementById("shareGroupRatios").textContent = payload.groupRatios || "";
+  document.getElementById("shareTop3").textContent =
+    `${payload.top3[0].name} ${payload.top3[0].pct}% · ${payload.top3[1].name} ${payload.top3[1].pct}% · ${payload.top3[2].name} ${payload.top3[2].pct}%`;
+
+  const solidOl = document.getElementById("shareBooksSolid");
+  solidOl.innerHTML = "";
+  payload.solidBooks.forEach(t=>{
+    const li=document.createElement("li");
+    li.textContent = t;
+    solidOl.appendChild(li);
+  });
+
+  const wideOl = document.getElementById("shareBooksWide");
+  wideOl.innerHTML = "";
+  payload.wideBooks.forEach(t=>{
+    const li=document.createElement("li");
+    li.textContent = t;
+    wideOl.appendChild(li);
+  });
+
+  // preview는 열 때마다 초기화
+  const img = document.getElementById("imgPreview");
+  img.src = "";
+  img.dataset.png = "";
+}
+
+async function generateShareImage(){
+  const card = document.getElementById("shareCard");
+
+  const canvas = await html2canvas(card, {
+    backgroundColor: "#ffffff",
+    scale: 2,
+    useCORS: true,
+    width: card.offsetWidth,
+    height: card.offsetHeight
+  });
+
+  const dataUrl = canvas.toDataURL("image/png");
+  const img = document.getElementById("imgPreview");
+  img.src = dataUrl;
+  img.dataset.png = dataUrl;
+}
+
+function downloadShareImage(){
+  const img = document.getElementById("imgPreview");
+  const dataUrl = img.dataset.png;
+  if (!dataUrl){
+    alert("먼저 이미지를 생성해 주세요!");
+    return;
+  }
+  const a = document.createElement("a");
+  const now = new Date();
+  const ts = now.toISOString().slice(0,19).replace(/[:T]/g,"-"); // 2026-02-18-12-34-56
+  a.href = dataUrl;
+  a.download = `philosopher-result-${ts}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function closeImageModal(){
+  const modal = document.getElementById("imgModal");
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+    /********************************************************
+     * 12) results render (✅ repColor 정의 + distType 전달)
+     ********************************************************/
+    function renderResult(){
+      progressBar.style.width = "100%";
+
+      const total = totalPhilPoints(); // 36
+      const entries = sortedEntries();
+      const top3 = entries.slice(0,3);
+
+      const gr = groupRanking();
+      const rep = gr.arr[0];
+      const dist = classifyDistribution(gr.arr);
+      setGroupBar(gr.arr);
+      const repColor = hsl(GROUP_BASE[rep.gid], 55, 86);
+
+      const distColor = dist.type === "치중" ? "rgba(239,68,68,.10)"
+                     : dist.type === "골고루" ? "rgba(16,185,129,.10)"
+                     : "rgba(99,102,241,.10)";
+
+      document.getElementById("distType").innerHTML = `
+        <span class="pill" style="background:${distColor}; color:rgba(17,24,39,.90);">
+          분포 타입: <b>${dist.type}</b>
+        </span>
+      `;
+      document.getElementById("distNote").textContent =
+        `기준: 1위 비율과 1~2위 차이로 분류했어요. (1~2위 차이: ${dist.diff}%p)`;
+
+      document.getElementById("groupHero").innerHTML = `
+        <div style="font-weight:900; font-size:1.05rem;">
+          <span class="pill" style="background:${repColor}; color:rgba(17,24,39,.90); border-color:rgba(17,24,39,.10);">
+            ${rep.name} · ${rep.pct}%
+          </span>
+        </div>
+        <div class="muted" style="margin-top:8px;">${rep.desc}</div>
+      `;
+
+      document.getElementById("topSentence").textContent =
+        `당신은 ${top3[0].name}, ${top3[1].name}, ${top3[2].name}를 가장 닮았군요.`;
+
+      renderFaces(top3);
+      renderProsCons(top3, rep.gid, dist.type);
+
+      // Pie (20명)
+      const pieItems = entries.map(e => ({
+        label: e.name,
+        pct: e.pct,
+        color: PHIL_COLOR[e.key] || "rgba(17,24,39,.06)"
+      }));
+      drawPie("pieAll", "legendAll", pieItems);
+
+      // books TOP3
+      const bookWrap = document.getElementById("bookRecs");
+      bookWrap.innerHTML = "";
+      top3.forEach(e => {
+        const d = P[e.key];
+        const c = PHIL_COLOR[e.key] || "rgba(17,24,39,.06)";
+        const box = document.createElement("div");
+        box.className = "book";
+        box.style.borderColor = "rgba(17,24,39,.10)";
+        box.innerHTML = `
+          <div style="font-weight:900; font-size:1.08rem;">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              <span class="swatch" style="background:${c}; width:14px; height:14px;"></span>
+              ${d.name}
+            </span>
+            <span class="pill" style="margin-left:8px;">${GROUPS[P[e.key].group].name}</span>
+          </div>
+          <div class="muted" style="margin-top:6px;">${d.blurb}</div>
+          <div style="margin-top:10px;">
+            <div>📚 <b>${d.books[0].title}</b> <span class="muted">— ${d.books[0].note}</span></div>
+            <div style="margin-top:6px;">📚 <b>${d.books[1].title}</b> <span class="muted">— ${d.books[1].note}</span></div>
+          </div>
+        `;
+        bookWrap.appendChild(box);
+      });
+
+      // opposite
+      const oppG = oppositeGroupId(rep.gid);
+      const oppCandidates = (GROUP_KEYS[oppG] || [])
+        .map(k => ({k, s: state.scores[k]}))
+        .sort((a,b)=> a.s - b.s)
+        .slice(0,3)
+        .map(x=>x.k);
+
+// ✅ 이미지 저장용 데이터 패키징
+const groupRatioLine = gr.arr.map(x => `${x.name} ${x.pct}%`).join(" · ");
+
+window.__sharePayload = {
+  repName: rep.name,
+  repPct: rep.pct,
+  groupRatios: groupRatioLine, // ✅ 추가
+  top3: top3.map(x => ({ name:x.name, pct:x.pct })),
+  solidBooks: top3.map(e => `${P[e.key].name} — ${P[e.key].books[0].title}`),
+  wideBooks: oppCandidates.map(k => `${P[k].name} — ${P[k].books[0].title}`)
+};
+      const oppWrap = document.getElementById("bookOpposites");
+      oppWrap.innerHTML = "";
+      oppCandidates.forEach(k => {
+        const d = P[k];
+        const c = PHIL_COLOR[k] || "rgba(17,24,39,.06)";
+        const box = document.createElement("div");
+        box.className = "book";
+        box.innerHTML = `
+          <div style="font-weight:900; font-size:1.08rem;">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              <span class="swatch" style="background:${c}; width:14px; height:14px;"></span>
+              ${d.name}
+            </span>
+            <span class="pill" style="margin-left:8px;">${GROUPS[oppG].name}</span>
+          </div>
+          <div class="muted" style="margin-top:6px;">${d.blurb}</div>
+          <div style="margin-top:10px;">
+            <div>📚 <b>${d.books[0].title}</b> <span class="muted">— ${d.books[0].note}</span></div>
+            <div style="margin-top:6px;">📚 <b>${d.books[1].title}</b> <span class="muted">— ${d.books[1].note}</span></div>
+          </div>
+        `;
+        oppWrap.appendChild(box);
+      });
+
+      window.__resultText = makeResultText(entries, top3, rep, total, oppG, oppCandidates);
+    }
+
+function makeResultText(entries, top3, rep, total, oppG, oppCandidates){
+  const lines = [];
+
+  // ✅ 테스트 시각 추가
+  const nowText = formatSeoulDateTime(new Date());
+  const gr = groupRanking();
+  const groupRatioLine = gr.arr.map(x => `${x.name} ${x.pct}%`).join(" · ");
+  lines.push(`[철학자 성향 테스트 결과]`);
+  lines.push(`테스트 시각: ${nowText}`);
+  lines.push(`유형별 비율: ${groupRatioLine}`);  
+  lines.push(""); // 줄바꿈
+
+  lines.push(`대표 유형: ${rep.name} (${rep.pct}%)`);
+  lines.push(
+    `닮은 철학자 TOP3: ${top3[0].name} ${top3[0].pct}% / ` +
+    `${top3[1].name} ${top3[1].pct}% / ` +
+    `${top3[2].name} ${top3[2].pct}%`
+  );
+
+  lines.push(`총점(철학자 점수): ${total}점`);
+  lines.push("");
+
+  lines.push(`[추천 책 - 당신에게 맞는 TOP3]`);
+  top3.forEach(e => {
+    const d = P[e.key];
+    lines.push(`- ${d.name}: ${d.books[0].title} / ${d.books[1].title}`);
+  });
+
+  lines.push("");
+
+  lines.push(`[더 넓은 생각을 위한 추천 TOP3 - ${GROUPS[oppG].name}]`);
+  oppCandidates.forEach(k => {
+    const d = P[k];
+    lines.push(`- ${d.name}: ${d.books[0].title} / ${d.books[1].title}`);
+  });
+
+  return lines.join("\n");
+}
+
+    /********************************************************
+     * 13) Intro chips
+     ********************************************************/
+    function addChip(containerId, key){
+      const el = document.getElementById(containerId);
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = P[key].name;
+      chip.setAttribute("style", chipStyleFor(key));
+      el.appendChild(chip);
+    }
+    function renderGroups(){
+      Object.entries(GROUP_KEYS).forEach(([gid, keys]) => {
+        const container = document.getElementById(gid);
+        container.innerHTML = "";
+        keys.forEach(k => addChip(gid, k));
+      });
+    }
+
+    /********************************************************
+     * 14) Tabs
+     ********************************************************/
+    function setupTabs(){
+      document.querySelectorAll(".tabBtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tabBtn").forEach(b=>b.classList.remove("active"));
+          document.querySelectorAll(".tabPanel").forEach(p=>p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+        });
+      });
+    }
+
+    /********************************************************
+     * 15) Events
+     ********************************************************/
+    document.getElementById("btnStart").addEventListener("click", () => {
+      resetState();
+      renderQuestion();
+      showPage(document.getElementById("pageQuestion"));
+    });
+    document.getElementById("btnBack").addEventListener("click", goBack);
+    document.getElementById("btnRestart").addEventListener("click", () => {
+      if (!confirm("처음부터 다시 할까요?")) return;
+      resetState();
+      showPage(document.getElementById("pageIntro"));
+    });
+    document.getElementById("btnRetake").addEventListener("click", () => {
+      resetState();
+      renderQuestion();
+      showPage(document.getElementById("pageQuestion"));
+    });
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(window.__resultText || "");
+        alert("결과 텍스트를 복사했어요!");
+      } catch(e){
+        alert("복사에 실패했어요. (브라우저 권한 설정을 확인해 주세요)");
+      }
+    });
+// ✅ 링크 복사 버튼
+document.getElementById("btnCopyLink").addEventListener("click", async () => {
+  const url = buildShareUrl();
+  try{
+    await navigator.clipboard.writeText(url);
+    alert("링크를 복사했어요!");
+  }catch(e){
+    // fallback
+    prompt("복사에 실패했어요. 아래 링크를 수동으로 복사해 주세요:", url);
+  }
+});
+
+// ✅ 결과 이미지 저장(모달 열기 + 이미지 생성)
+document.getElementById("btnSaveImage").addEventListener("click", async () => {
+  if (!window.__sharePayload){
+    alert("결과가 아직 준비되지 않았어요. 테스트를 끝낸 뒤 다시 시도해 주세요.");
+    return;
+  }
+  openImageModal(window.__sharePayload);
+  try{
+    await generateShareImage();
+  }catch(e){
+    console.error(e);
+    alert("이미지 생성에 실패했어요. 브라우저에서 콘솔 오류를 확인해 주세요.");
+  }
+});
+
+// ✅ 모달 닫기/다운로드
+document.getElementById("btnCloseModal").addEventListener("click", closeImageModal);
+document.getElementById("imgModalBackdrop").addEventListener("click", closeImageModal);
+document.getElementById("btnDownloadImage").addEventListener("click", downloadShareImage);
+
+    /********************************************************
+     * 16) Init
+     ********************************************************/
+    buildColors();
+    renderGroups();
+    renderWeightTable();
+    setupTabs();
+    resetState();
+    tryRestoreFromUrl();
+
+  </script>
+</body>
+</html>
